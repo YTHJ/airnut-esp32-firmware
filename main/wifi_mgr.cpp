@@ -44,7 +44,7 @@ bool wifiIsProvisioned() {
 
 static void applyApConfig() {
     wifi_config_t wc = {};
-    snprintf((char*)wc.ap.ssid, sizeof(wc.ap.ssid), "%s", s_apSsid);
+    snprintf((char*)wc.ap.ssid, sizeof(wc.ap.ssid), "%.31s", s_apSsid);
     wc.ap.ssid_len = (uint8_t)strlen(s_apSsid);
     wc.ap.channel = 6;
     wc.ap.max_connection = 4;
@@ -192,8 +192,8 @@ void wifiInit() {
 
     wifi_config_t sta = {};
     if (s_provisioned) {
-        snprintf((char*)sta.sta.ssid, sizeof(sta.sta.ssid), "%s", cfg.wifiSsid);
-        snprintf((char*)sta.sta.password, sizeof(sta.sta.password), "%s", cfg.wifiPass);
+        snprintf((char*)sta.sta.ssid, sizeof(sta.sta.ssid), "%.31s", cfg.wifiSsid);
+        snprintf((char*)sta.sta.password, sizeof(sta.sta.password), "%.63s", cfg.wifiPass);
         sta.sta.threshold.authmode = WIFI_AUTH_OPEN;
     }
 
@@ -223,8 +223,8 @@ bool wifiConnect(const char* ssid, const char* pass, int timeoutMs) {
     xEventGroupClearBits(s_events, kConnectedBit);
 
     wifi_config_t wc = {};
-    snprintf((char*)wc.sta.ssid, sizeof(wc.sta.ssid), "%s", ssid);
-    snprintf((char*)wc.sta.password, sizeof(wc.sta.password), "%s", pass ? pass : "");
+    snprintf((char*)wc.sta.ssid, sizeof(wc.sta.ssid), "%.31s", ssid);
+    snprintf((char*)wc.sta.password, sizeof(wc.sta.password), "%.63s", pass ? pass : "");
     wc.sta.threshold.authmode = WIFI_AUTH_OPEN;
 
     if (!s_apActive) startAp();          // keep the config page reachable
@@ -243,8 +243,8 @@ bool wifiConnect(const char* ssid, const char* pass, int timeoutMs) {
     }
 
     AppConfig cfg = stateGetConfig();
-    snprintf(cfg.wifiSsid, sizeof(cfg.wifiSsid), "%s", ssid);
-    snprintf(cfg.wifiPass, sizeof(cfg.wifiPass), "%s", pass ? pass : "");
+    snprintf(cfg.wifiSsid, sizeof(cfg.wifiSsid), "%.32s", ssid);
+    snprintf(cfg.wifiPass, sizeof(cfg.wifiPass), "%.64s", pass ? pass : "");
     stateSaveConfig(cfg);
     s_provisioned = true;
     statePatchWifi(true, s_apActive, true, nullptr, 0);
@@ -275,7 +275,7 @@ int wifiScan(WifiApInfo* out, int max) {
     int n = 0;
     for (int i = 0; i < (int)want; ++i) {
         if (recs[i].ssid[0] == 0) continue;
-        snprintf(out[n].ssid, sizeof(out[n].ssid), "%s", (const char*)recs[i].ssid);
+        snprintf(out[n].ssid, sizeof(out[n].ssid), "%.32s", (const char*)recs[i].ssid);
         out[n].rssi = recs[i].rssi;
         out[n].auth = (uint8_t)recs[i].authmode;
         out[n].channel = recs[i].primary;

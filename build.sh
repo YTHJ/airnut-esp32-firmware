@@ -29,6 +29,9 @@ for model in "${MODELS[@]}"; do
         build_dir="build/${lower_model}-${target}"
         echo
         echo "==== ${model} / ${target} -> ${build_dir} ===="
+        # sdkconfig is shared between build directories by default, so a
+        # leftover from the previous target would abort the next configure.
+        rm -f sdkconfig sdkconfig.old
         idf.py -B "$build_dir" \
                -DIDF_TARGET="$target" \
                -DAIRNUT_MODEL="$model" \

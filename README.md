@@ -132,6 +132,30 @@ build/<model>-<target>/bootloader/bootloader.bin
 build/<model>-<target>/partition_table/partition-table.bin
 ```
 
+### 预编译固件（Release）
+
+Release 中附带的 `airnut-firmware-binaries.zip` 包含 4 个变体，由 **ESP-IDF v5.5.1 编译生成**：
+
+```
+airnut-firmware/
+├── gen1-c6/airnut-gen1-c6-full.bin     # gen1 + ESP32-C6，整片镜像
+├── gen1-c5/airnut-gen1-c5-full.bin     # gen1 + ESP32-C5，整片镜像
+├── 1s-c6/airnut-1s-c6-full.bin         # 1S   + ESP32-C6，整片镜像
+├── 1s-c5/airnut-1s-c5-full.bin         # 1S   + ESP32-C5，整片镜像
+└── <variant>/airnut.bin                # 仅应用（bootloader / 分区表同目录）
+```
+
+- `*-full.bin` 从 `0x0` 烧录，内含 bootloader、分区表和应用程序，适合空白芯片首次烧录。
+- 分区表为 4 MB Flash 的单 factory 应用（不含 OTA），换用其他 Flash 容量的模组请重新编译。
+- 这些二进制与源码一样 **没有在真机上刷写验证**。
+
+```bash
+# C6
+esptool.py --chip esp32c6 -p /dev/ttyUSB0 -b 460800 write_flash 0x0 airnut-gen1-c6-full.bin
+# C5（esptool 4.x 对 C5 建议加 --no-stub）
+esptool.py --chip esp32c5 -p /dev/ttyUSB0 -b 460800 --no-stub write_flash 0x0 airnut-gen1-c5-full.bin
+```
+
 ### 烧录
 
 ```bash
@@ -141,8 +165,8 @@ idf.py -B build/1s-c6 -p /dev/ttyUSB0 flash monitor
 ESP32-C6 / C5 开发板通常板载 USB Serial/JTAG，可直接用 USB 线烧录。
 自制板请确认 3.3 V 供电、EN/BOOT 引脚与下载电路。
 
-> 不要 4 个变体共用一个 `build` 目录；切换 target 需要 `fullclean`。
-> 每个变体使用独立目录最省心。
+> `sdkconfig` 在多个 build 目录之间共享，切换 target 前需要删除；`build.sh` 已自动处理。
+> 每个变体使用独立 build 目录最省心。
 
 ---
 
