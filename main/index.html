@@ -1,0 +1,1295 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#04100d">
+<title>空气果 Airnut</title>
+<style>
+:root{
+  --bg:#04100d;
+  --card:#0a1f1a;
+  --card2:#0c241e;
+  --panel:#03100c;
+  --line:rgba(94,246,182,.13);
+  --line2:rgba(94,246,182,.26);
+  --mint:#5ef6b6;
+  --mint2:#2fd39a;
+  --dim:#7fa99a;
+  --text:#e8f7f1;
+  --amber:#ffb86b;
+  --red:#ff6b7a;
+  --shadow:0 18px 50px rgba(0,0,0,.45);
+  --radius:20px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{
+  background:
+    radial-gradient(1100px 620px at 88% -12%, #0d2c24 0%, transparent 62%),
+    radial-gradient(900px 520px at -12% 112%, #0a2a22 0%, transparent 58%),
+    var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  -webkit-font-smoothing:antialiased;
+  font-size:15px;
+  line-height:1.5;
+}
+button{font-family:inherit}
+body:after{content:"";position:fixed;left:0;right:0;bottom:0;height:104px;background:linear-gradient(180deg,rgba(4,16,13,0),rgba(4,16,13,.82) 62%,#04100d);pointer-events:none;z-index:35}
+.hidden{display:none !important}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-variant-numeric:tabular-nums}
+
+.top{position:sticky;top:0;z-index:30;background:rgba(4,16,13,.74);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.topin{max-width:1060px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:12px}
+.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(150deg,#123b2f,#071b16);border:1px solid var(--line2);display:grid;place-items:center;flex:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.brand{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.brand b{font-size:16px;letter-spacing:.06em;font-weight:600}
+.brand span{font-size:10px;letter-spacing:.28em;color:var(--dim)}
+.chipset{display:flex;align-items:center;gap:6px;margin-left:auto;min-width:0}
+.chip{font-size:11px;padding:4px 9px;border-radius:999px;border:1px solid var(--line2);color:var(--dim);white-space:nowrap;letter-spacing:.04em}
+.chip.mint{color:var(--mint);background:rgba(94,246,182,.07)}
+.dot{width:8px;height:8px;border-radius:50%;background:#2a4a3f;flex:none;transition:background .3s}
+.dot.on{background:var(--mint);box-shadow:0 0 10px rgba(94,246,182,.75)}
+.dot.apdot{background:var(--amber);box-shadow:0 0 10px rgba(255,184,107,.6)}
+.iconbtn{width:36px;height:36px;border-radius:11px;border:1px solid var(--line);background:rgba(94,246,182,.05);color:var(--dim);display:grid;place-items:center;cursor:pointer;flex:none;transition:.2s}
+.iconbtn:hover{color:var(--mint);border-color:var(--line2)}
+.wrap{max-width:1060px;margin:0 auto;padding:22px 18px 118px}
+.view{animation:fadeIn .28s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ---------- setup ---------- */
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:26px 0 8px}
+.heropanel{width:min(520px,92vw);background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero canvas{width:100%;height:auto;display:block;border-radius:16px}
+.hero h1{font-size:26px;margin:24px 0 6px;letter-spacing:.04em;font-weight:650}
+.hero p{margin:0;color:var(--dim);font-size:13.5px;max-width:460px}
+.hero .apinfo{margin-top:16px;font-size:12.5px;color:var(--dim);border:1px dashed var(--line2);border-radius:12px;padding:9px 14px;background:rgba(94,246,182,.04)}
+.hero .apinfo b{color:var(--mint);font-weight:600;letter-spacing:.04em}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:760px;margin:26px auto 0;width:100%}
+@media(max-width:620px){.opts{grid-template-columns:1fr}}
+.opt{position:relative;text-align:left;border-radius:var(--radius);border:1px solid var(--line);background:linear-gradient(165deg,#0c241e,#081a15);padding:20px;cursor:pointer;transition:.18s;color:var(--text);box-shadow:var(--shadow)}
+.opt:hover{border-color:var(--line2);transform:translateY(-2px)}
+.opt .k{font-size:10px;letter-spacing:.3em;color:var(--mint2)}
+.opt h3{margin:9px 0 5px;font-size:17px;font-weight:600}
+.opt p{margin:0;color:var(--dim);font-size:12.5px;line-height:1.6}
+.opt .arrow{position:absolute;right:18px;bottom:16px;color:var(--mint);font-size:18px;transition:transform .18s}
+.opt:hover .arrow{transform:translateX(3px)}
+.opts .opt.primary{background:linear-gradient(165deg,rgba(94,246,182,.16),rgba(10,31,26,.9));border-color:var(--line2)}
+
+/* ---------- wifi ---------- */
+.pagehead{display:flex;align-items:flex-end;gap:12px;margin:6px 0 18px;flex-wrap:wrap}
+.pagehead h2{font-size:22px;margin:0;font-weight:650;letter-spacing:.02em}
+.pagehead p{margin:0 0 2px;color:var(--dim);font-size:12.5px}
+.back{border:0;background:none;color:var(--dim);padding:0;margin:0 0 10px;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.back:hover{color:var(--mint)}
+.scanbar{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.btn{border:1px solid var(--line2);background:rgba(94,246,182,.08);color:var(--mint);border-radius:12px;padding:10px 16px;font-size:13.5px;cursor:pointer;transition:.18s;font-weight:500}
+.btn:hover{background:rgba(94,246,182,.16)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.primary{background:var(--mint);color:#04150f;border-color:var(--mint);font-weight:600}
+.btn.primary:hover{background:#7dffc9}
+.btn.ghost{background:transparent;color:var(--text);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--line2);color:var(--mint)}
+.btn.danger{background:rgba(255,107,122,.09);border-color:rgba(255,107,122,.4);color:var(--red)}
+.btn.danger:hover{background:rgba(255,107,122,.18)}
+.btn.wide{width:100%;justify-content:center;text-align:center}
+.scanlist{display:flex;flex-direction:column;gap:8px;max-width:760px}
+.ap{display:flex;align-items:center;gap:13px;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:13px 15px;color:var(--text);cursor:pointer;transition:.16s}
+.ap:hover{border-color:var(--line2);background:var(--card2)}
+.ap .bars{display:flex;align-items:flex-end;gap:2px;height:16px;width:22px;flex:none}
+.ap .bars i{width:3.5px;border-radius:1.5px;background:#2c5749}
+.ap .bars i.on{background:var(--mint)}
+.ap .meta{flex:1;min-width:0}
+.ap .ssid{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ap .sub{font-size:11px;color:var(--dim);margin-top:2px;display:flex;gap:8px;align-items:center}
+.tag{font-size:10px;border:1px solid var(--line2);color:var(--mint2);border-radius:5px;padding:0 5px;line-height:15px}
+.tag.gray{color:var(--dim);border-color:var(--line)}
+.lock{width:12px;height:10px;border:1.4px solid var(--dim);border-radius:2px;position:relative;display:inline-block;margin-right:1px;top:1px}
+.lock:before{content:"";position:absolute;width:7px;height:7px;border:1.4px solid var(--dim);border-bottom:0;border-radius:5px 5px 0 0;left:1px;top:-8px}
+.skel{height:56px;border-radius:14px;background:linear-gradient(100deg,#0a1f1a 30%,#0f2b23 50%,#0a1f1a 70%);background-size:300% 100%;animation:shimmer 1.2s infinite}
+@keyframes shimmer{from{background-position:100% 0}to{background-position:-100% 0}}
+.note{font-size:12px;color:var(--dim);margin:12px 0 0;max-width:760px}
+.pwd{border:1px solid var(--line2);background:linear-gradient(165deg,#0c241e,#081a15);border-radius:18px;padding:18px;margin-top:16px;max-width:760px;box-shadow:var(--shadow)}
+.pwd h3{margin:0 0 2px;font-size:16px}
+.pwd .s{color:var(--dim);font-size:12px;margin-bottom:14px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.field label{font-size:12px;color:var(--dim)}
+.inp{width:100%;background:#061713;border:1px solid var(--line);border-radius:11px;color:var(--text);padding:11px 13px;font-size:14px;outline:none;transition:.16s}
+.inp:focus{border-color:var(--mint2);box-shadow:0 0 0 3px rgba(94,246,182,.08)}
+.inp::placeholder{color:#4d7264}
+.pwdrow{display:flex;gap:10px;flex-wrap:wrap}
+.pwdrow .btn{flex:1}
+
+/* ---------- main ---------- */
+.matrix-card{background:linear-gradient(160deg,#0b241d,#081a15);border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:var(--shadow)}
+.mc-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.mc-head h2{font-size:14px;margin:0;font-weight:600;letter-spacing:.02em}
+.mc-head .sub{color:var(--dim);font-size:11.5px}
+.ppill{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font-size:11.5px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:5px 11px;transition:.25s;white-space:nowrap}
+.ppill .pd{width:7px;height:7px;border-radius:50%;background:#3a5f53;flex:none}
+.ppill.on{color:#04150f;background:var(--mint);border-color:var(--mint);font-weight:600}
+.ppill.on .pd{background:#04150f;animation:blink 1.6s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.screen{background:var(--panel);border:1px solid rgba(94,246,182,.14);border-radius:18px;padding:14px;position:relative;overflow:hidden}
+.screen:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(94,246,182,.035),transparent 40%);pointer-events:none}
+.screen canvas{width:100%;height:auto;display:block;border-radius:10px}
+.screen .scanline{position:absolute;left:0;right:0;height:34%;top:-34%;background:linear-gradient(180deg,transparent,rgba(94,246,182,.05),transparent);animation:scan 5.5s linear infinite;pointer-events:none}
+@keyframes scan{to{top:110%}}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+@media(max-width:760px){.tiles{grid-template-columns:repeat(2,1fr)}}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 15px;min-width:0}
+.tlabel{font-size:11.5px;color:var(--dim);letter-spacing:.03em}
+.tval{display:flex;align-items:baseline;gap:4px;margin-top:4px;white-space:nowrap}
+.tval b{font-size:25px;font-weight:600;letter-spacing:-.01em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tval span{font-size:11px;color:var(--dim)}
+.tval.dim b{color:#4d7264}
+.tsub{font-size:10.5px;color:var(--dim);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pages{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+.pbtn{border:1px solid var(--line);background:transparent;color:var(--dim);border-radius:9px;padding:6px 11px;font-size:12px;cursor:pointer;transition:.16s}
+.pbtn:hover{color:var(--text);border-color:var(--line2)}
+.pbtn.on{background:rgba(94,246,182,.14);border-color:var(--line2);color:var(--mint)}
+.lower{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:820px){.lower{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 17px;min-width:0}
+.cardhead{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.cardhead h3{margin:0;font-size:13.5px;font-weight:600;letter-spacing:.02em}
+.badge{margin-left:auto;font-size:10px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:2px 8px;letter-spacing:.05em}
+.chartwrap{display:flex;gap:10px;align-items:stretch}
+.chart{flex:1;display:flex;align-items:flex-end;gap:3px;height:74px;border-bottom:1px solid var(--line);padding-bottom:2px}
+.chart i{flex:1;min-width:2px;border-radius:2px 2px 1px 1px;background:linear-gradient(180deg,#5ef6b6,rgba(94,246,182,.18));opacity:.85}
+.chart i.ph{background:#123128;opacity:1}
+.chart i:last-child{background:linear-gradient(180deg,#a9ffd9,rgba(94,246,182,.35))}
+.chart i.ph:last-child{background:#123128}
+.caxis{display:flex;flex-direction:column;justify-content:space-between;font-size:10px;color:var(--dim);padding:1px 0 3px;white-space:nowrap}
+.chartnote{font-size:10.5px;color:var(--dim);margin-top:8px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.strip{display:flex;flex-direction:column;gap:9px}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;border-bottom:1px dashed rgba(94,246,182,.08);padding-bottom:8px}
+.srow:last-child{border-bottom:0;padding-bottom:0}
+.srow .k{color:var(--dim)}
+.srow .v{text-align:right;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;display:flex;align-items:center;gap:6px;justify-content:flex-end}
+
+/* ---------- settings ---------- */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+@media(max-width:880px){.grid2{grid-template-columns:1fr}}
+.card .row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px dashed rgba(94,246,182,.08)}
+.card .row:last-child{border-bottom:0;padding-bottom:2px}
+.card .row:first-of-type{padding-top:2px}
+.label{font-size:13.5px}
+.hint{font-size:11px;color:var(--dim);margin-top:2px;line-height:1.5;max-width:330px}
+.ctrl{display:flex;align-items:center;gap:10px;flex:none}
+.ctrl b{font-size:12.5px;color:var(--mint);min-width:38px;text-align:right;font-family:ui-monospace,Menlo,monospace}
+input[type=range]{-webkit-appearance:none;appearance:none;width:130px;height:4px;border-radius:2px;background:#1a3b31;outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--mint);border:3px solid #062017;box-shadow:0 0 0 1px var(--mint2);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--mint);border:3px solid #062017;cursor:pointer}
+.switch{position:relative;width:46px;height:27px;flex:none;cursor:pointer}
+.switch input{opacity:0;width:0;height:0;position:absolute}
+.switch span{position:absolute;inset:0;background:#14332b;border:1px solid var(--line2);border-radius:99px;transition:.2s}
+.switch span:before{content:"";position:absolute;width:19px;height:19px;border-radius:50%;left:3px;top:3px;background:#7fa99a;transition:.2s}
+.switch input:checked + span{background:rgba(94,246,182,.22);border-color:var(--mint2)}
+.switch input:checked + span:before{transform:translateX(19px);background:var(--mint)}
+.seg{display:inline-flex;background:#082019;border:1px solid var(--line);border-radius:11px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;color:var(--dim);padding:7px 12px;border-radius:8px;font-size:12.5px;cursor:pointer;transition:.15s}
+.seg button.on{background:rgba(94,246,182,.16);color:var(--mint)}
+select.inp{width:auto;padding:8px 10px;font-size:13px}
+.num{width:88px;background:#061713;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:8px 10px;font-size:13.5px;outline:none;text-align:right;font-family:ui-monospace,Menlo,monospace}
+.num:focus{border-color:var(--mint2)}
+.cardhead .ico{color:var(--mint2);display:grid;place-items:center;width:20px;height:20px}
+.subcard{background:rgba(94,246,182,.035);border:1px solid var(--line);border-radius:13px;padding:12px 14px;margin-top:12px}
+.subcard .label{font-size:12.5px}
+.fine{font-size:10.5px;color:#5b7f72;line-height:1.7;margin-top:12px}
+.danger-zone .btn.danger{width:100%;justify-content:center}
+.sysbtns{display:flex;flex-direction:column;gap:9px;margin-top:12px}
+.netinfo{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.netinfo .srow{font-size:12.5px}
+.footer-note{text-align:center;color:#527568;font-size:10.5px;padding:26px 10px 6px;line-height:1.8}
+@media(max-width:520px){
+  .card .row.wrap{flex-wrap:wrap}
+  .row.wrap .seg{width:100%;justify-content:space-between;margin-top:2px}
+  .row.wrap .seg button{flex:1;padding:8px 4px}
+  .ppill{font-size:10.5px;padding:4px 9px}
+  .mc-head h2{font-size:13px}
+}
+@media(max-width:430px){
+  .topin{gap:8px;padding:10px 14px}
+  .brand span{display:none}
+  .chip{font-size:10px;padding:3px 7px}
+  .wrap{padding:18px 14px 110px}
+}
+
+/* ---------- tabbar ---------- */
+.tabbar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:40;display:flex;gap:4px;padding:5px;border-radius:18px;background:rgba(7,24,19,.9);border:1px solid var(--line2);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 16px 40px rgba(0,0,0,.55)}
+.tabbar button{border:0;background:transparent;color:var(--dim);padding:9px 22px;border-radius:13px;font-size:12.5px;cursor:pointer;display:flex;align-items:center;gap:7px;transition:.18s;white-space:nowrap}
+.tabbar button.on{background:rgba(94,246,182,.14);color:var(--mint)}
+.tabbar svg{width:15px;height:15px}
+
+/* ---------- toast & modal ---------- */
+.toast{position:fixed;left:50%;bottom:86px;transform:translate(-50%,14px);z-index:60;background:#0b241d;border:1px solid var(--line2);color:var(--text);padding:11px 18px;border-radius:12px;font-size:12.5px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s;max-width:88vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.err{border-color:rgba(255,107,122,.5);color:#ffd7dc}
+.modal{position:fixed;inset:0;z-index:80;background:rgba(2,9,7,.72);backdrop-filter:blur(6px);display:grid;place-items:center;padding:22px}
+.mbox{width:min(400px,100%);background:linear-gradient(170deg,#0c241e,#071a15);border:1px solid var(--line2);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+.mbox h4{margin:0 0 6px;font-size:16px}
+.mbox p{margin:0;color:var(--dim);font-size:12.5px;line-height:1.7}
+.mbtns{display:flex;gap:10px;margin-top:20px}
+.mbtns .btn{flex:1;text-align:center;justify-content:center}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="topin">
+    <div class="logo">
+      <svg width="22" height="16" viewBox="0 0 24 18" fill="none">
+        <g fill="#2f8f6e">
+          <circle cx="2" cy="2" r="1.5"/><circle cx="8" cy="2" r="1.5"/><circle cx="14" cy="2" r="1.5"/><circle cx="20" cy="2" r="1.5"/>
+          <circle cx="2" cy="9" r="1.5"/><circle cx="14" cy="9" r="1.5"/>
+          <circle cx="2" cy="16" r="1.5"/><circle cx="8" cy="16" r="1.5"/><circle cx="20" cy="16" r="1.5"/>
+        </g>
+        <g fill="#5ef6b6">
+          <circle cx="8" cy="9" r="1.9"/><circle cx="20" cy="9" r="1.9"/>
+          <circle cx="14" cy="16" r="1.9"/>
+        </g>
+      </svg>
+    </div>
+    <div class="brand"><b>空气果</b><span>AIRNUT</span></div>
+    <div class="chipset">
+      <span class="chip" id="chipModel">空气果</span>
+      <span class="chip mint" id="chipChip">ESP32</span>
+      <span class="dot" id="dotWifi" title="WiFi"></span>
+      <span class="dot" id="dotMqtt" title="MQTT"></span>
+      <button class="iconbtn hidden" id="btnSettings" title="设置" aria-label="设置">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ============ setup ============ -->
+  <section class="view" id="view-setup">
+    <div class="hero">
+      <div class="heropanel"><canvas id="bootCanvas" width="480" height="320"></canvas></div>
+      <h1>让空气果重新呼吸</h1>
+      <p>ESP32 固件 · 点阵屏 · 红外接近与手势 · CO₂ / 温湿度 / 颗粒物 · Home Assistant</p>
+      <div class="apinfo" id="apInfo">配网热点 <b id="setupApSsid">Airnut-XXXX</b> · 密码 <b>airnut1234</b></div>
+
+      <div class="opts">
+        <button class="opt primary" id="btnGoWifi">
+          <div class="k">01</div>
+          <h3>连接 WiFi</h3>
+          <p>扫描附近 2.4G 热点并连接到家里的路由器，之后用 airnut.local 或 IP 访问。</p>
+          <span class="arrow">→</span>
+        </button>
+        <button class="opt" id="btnApDirect">
+          <div class="k">02</div>
+          <h3>AP 直连模式</h3>
+          <p>不连接路由器，手机直接连设备热点使用。Home Assistant 需要同一网络，可稍后再配。</p>
+          <span class="arrow">→</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ wifi scan ============ -->
+  <section class="view hidden" id="view-wifi">
+    <button class="back" id="btnWifiBack">← 返回</button>
+    <div class="pagehead" style="margin-top:6px">
+      <div>
+        <h2>选择 WiFi</h2>
+        <p>首次连接需要 2.4 GHz 网络，ESP32-C6 不支持 5 GHz</p>
+      </div>
+    </div>
+
+    <div class="scanbar">
+      <button class="btn" id="btnScan">重新扫描</button>
+      <span class="note" id="scanStatus" style="margin:0">正在扫描附近的 WiFi…</span>
+    </div>
+
+    <div class="scanlist" id="scanList"></div>
+    <p class="note">找不到网络？把路由器 2.4G 与 5G 分开命名，或靠近设备后重新扫描。设备会在 192.168.4.1 保留配置热点。</p>
+
+    <div class="pwd hidden" id="pwdCard">
+      <h3 id="pwdSsid">WiFi 名称</h3>
+      <div class="s">输入 WiFi 密码，连接成功后设备会自动保存。</div>
+      <div class="field" id="pwdRow">
+        <label>密码</label>
+        <input class="inp" id="pwdInput" type="password" autocomplete="current-password" placeholder="WiFi 密码">
+      </div>
+      <div class="pwdrow">
+        <button class="btn ghost" id="btnCancelPwd">取消</button>
+        <button class="btn primary" id="btnConnect">连接</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ main ============ -->
+  <section class="view hidden" id="view-main">
+    <div class="matrix-card">
+      <div class="mc-head">
+        <h2>点阵屏 · 实时预览</h2>
+        <span class="sub" id="pageTitle">温度 · 第 1/5 页</span>
+        <span class="ppill" id="proxPill"><span class="pd"></span><span id="proxLabel">等待接近</span></span>
+      </div>
+      <div class="screen">
+        <canvas id="matrixCanvas" width="480" height="320"></canvas>
+        <div class="scanline"></div>
+      </div>
+      <div class="pages" id="pageTabs"></div>
+    </div>
+
+    <div class="tiles">
+      <div class="tile">
+        <div class="tlabel">温度</div>
+        <div class="tval" id="tvTemp"><b id="tTemp">--</b><span>°C</span></div>
+        <div class="tsub" id="tsTemp">SHT3x</div>
+      </div>
+      <div class="tile">
+        <div class="tlabel">湿度</div>
+        <div class="tval" id="tvHum"><b id="tHum">--</b><span>%RH</span></div>
+        <div class="tsub" id="tsHum">SHT3x</div>
+      </div>
+      <div class="tile">
+        <div class="tlabel">CO₂</div>
+        <div class="tval" id="tvCo2"><b id="tCo2">--</b><span>ppm</span></div>
+        <div class="tsub" id="tsCo2">SenseAir S8</div>
+      </div>
+      <div class="tile" id="tilePm">
+        <div class="tlabel">PM2.5</div>
+        <div class="tval" id="tvPm"><b id="tPm">--</b><span>µg/m³</span></div>
+        <div class="tsub" id="tsPm">Plantower</div>
+      </div>
+      <div class="tile hidden" id="tileBatt">
+        <div class="tlabel">电量</div>
+        <div class="tval" id="tvBatt"><b id="tBatt">--</b><span>%</span></div>
+        <div class="tsub" id="tsBatt">电池</div>
+      </div>
+    </div>
+
+    <div class="lower">
+      <div class="card">
+        <div class="cardhead"><h3>温度趋势</h3><span class="badge" id="chartRange">最近 30 分钟</span></div>
+        <div class="chartwrap">
+          <div class="caxis"><span id="chartMax">--</span><span id="chartMin">--</span></div>
+          <div class="chart" id="chart"></div>
+        </div>
+        <div class="chartnote"><span id="chartHint">采样中，约每 30 秒记录一次</span><span>本机浏览器临时记录</span></div>
+      </div>
+      <div class="card">
+        <div class="cardhead"><h3>设备状态</h3><span class="badge" id="battBadge">电池 --</span></div>
+        <div class="strip">
+          <div class="srow"><span class="k">WiFi</span><span class="v" id="sSsid">--</span></div>
+          <div class="srow"><span class="k">IP 地址</span><span class="v" id="sIp">--</span></div>
+          <div class="srow"><span class="k">信号</span><span class="v" id="sRssi">--</span></div>
+          <div class="srow"><span class="k">Home Assistant</span><span class="v" id="sMqtt">--</span></div>
+          <div class="srow"><span class="k">数据更新</span><span class="v" id="sAge">--</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="footer-note">AI 生成固件 · 未经实机刷写验证 · 硬件参数整理自互联网与拆机照片</p>
+  </section>
+
+  <!-- ============ settings ============ -->
+  <section class="view hidden" id="view-settings">
+    <div class="pagehead">
+      <div>
+        <h2>设置</h2>
+        <p>修改会立即保存到设备，掉电不丢</p>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <div class="cardhead"><h3>点阵显示</h3><span class="badge">24 × 16</span></div>
+        <div class="row">
+          <div><div class="label">亮度</div><div class="hint">0 为熄灭，15 最亮；夜间建议 3–6</div></div>
+          <div class="ctrl"><input type="range" id="setBright" min="0" max="15" step="1"><b id="setBrightVal">8</b></div>
+        </div>
+        <div class="row">
+          <div><div class="label">自动轮播</div><div class="hint">五页数据自动切换</div></div>
+          <label class="switch"><input type="checkbox" id="setAuto"><span></span></label>
+        </div>
+        <div class="row">
+          <div><div class="label">轮播间隔</div><div class="hint">每页停留时间</div></div>
+          <div class="ctrl"><input type="range" id="setCycle" min="2" max="60" step="1"><b id="setCycleVal">5s</b></div>
+        </div>
+        <div class="row wrap">
+          <div><div class="label">立即切换</div></div>
+          <div class="seg" id="setPageSeg"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="cardhead"><h3>接近与手势</h3><span class="badge">红外</span></div>
+        <div class="row">
+          <div><div class="label">接近唤醒</div><div class="hint">有人靠近时点亮屏幕并上报 HA；离开后延时熄屏</div></div>
+          <label class="switch"><input type="checkbox" id="setProxWake"><span></span></label>
+        </div>
+        <div class="row">
+          <div><div class="label">接近灵敏度</div><div class="hint">低 / 中 / 高，对应更慢到更快的触发</div></div>
+          <div class="seg" id="proxSensSeg">
+            <button data-sens="0">低</button><button data-sens="1">中</button><button data-sens="2">高</button>
+          </div>
+        </div>
+        <div class="row">
+          <div><div class="label">有人保持时间</div><div class="hint">最后一次动作后多久上报无人</div></div>
+          <select class="inp" id="setHold">
+            <option value="15">15 秒</option>
+            <option value="30">30 秒</option>
+            <option value="60">1 分钟</option>
+            <option value="120">2 分钟</option>
+            <option value="300">5 分钟</option>
+          </select>
+        </div>
+        <div class="row">
+          <div><div class="label">手势翻页</div><div class="hint">左右挥动切换页面，双击翻到下一页</div></div>
+          <label class="switch"><input type="checkbox" id="setGesture"><span></span></label>
+        </div>
+        <div class="row">
+          <div><div class="label">方向反转</div><div class="hint">左右手势与直觉相反时打开</div></div>
+          <label class="switch"><input type="checkbox" id="setInvert"><span></span></label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="cardhead"><h3>传感器校准</h3><span class="badge">慎用</span></div>
+        <div class="row">
+          <div><div class="label">CO₂ 零点校准</div><div class="hint">让 S8 把当前环境记作 400 ppm，请在室外清新空气中执行</div></div>
+          <button class="btn ghost" id="btnCo2Cal">执行</button>
+        </div>
+        <div class="row">
+          <div><div class="label">PM2.5 基线</div><div class="hint">把当前读数记为零点偏移，之后读数减去该值；请在洁净环境执行</div></div>
+          <button class="btn ghost" id="btnPmCal">执行</button>
+        </div>
+        <div class="row">
+          <div><div class="label">温度偏移</div><div class="hint">与标准温度计比对后修正，单位 °C</div></div>
+          <input class="num" id="setTempOff" type="number" step="0.1" min="-10" max="10">
+        </div>
+        <div class="row">
+          <div><div class="label">湿度偏移</div><div class="hint">单位 %RH</div></div>
+          <input class="num" id="setHumOff" type="number" step="0.1" min="-30" max="30">
+        </div>
+        <div class="row">
+          <div><div class="label">PM 偏移</div><div class="hint">单位 µg/m³</div></div>
+          <input class="num" id="setPmOff" type="number" step="1" min="-100" max="100">
+        </div>
+        <div class="row">
+          <div><div class="label">清除全部偏移</div><div class="hint">温度、湿度、PM 回到 0</div></div>
+          <button class="btn ghost" id="btnClearOff">清零</button>
+        </div>
+        <p class="fine">S8 零点校准寄存器随固件版本不同，命令可能不被应答；PM 基线是软件偏移，不是硬件校准。</p>
+      </div>
+
+      <div class="card">
+        <div class="cardhead"><h3>网络</h3><span class="badge" id="netBadge">--</span></div>
+        <div class="netinfo">
+          <div class="srow"><span class="k">WiFi 名称</span><span class="v" id="netSsid">--</span></div>
+          <div class="srow"><span class="k">IP 地址</span><span class="v" id="netIp">--</span></div>
+          <div class="srow"><span class="k">信号强度</span><span class="v" id="netRssi">--</span></div>
+          <div class="srow"><span class="k">配置热点</span><span class="v" id="netApSsid">--</span></div>
+        </div>
+        <div class="sysbtns">
+          <button class="btn wide" id="btnApToggle">打开配置热点</button>
+          <button class="btn ghost wide" id="btnRescan">扫描并切换 WiFi</button>
+          <button class="btn ghost wide" id="btnReprovision">清除 WiFi 并重新配网</button>
+        </div>
+        <p class="fine">配置热点密码固定为 airnut1234。设备连接路由器后会关闭热点；连不上时会在 45 秒后自动重新开启。</p>
+      </div>
+
+      <div class="card">
+        <div class="cardhead"><h3>Home Assistant · MQTT</h3><span class="badge" id="mqBadge">未启用</span></div>
+        <div class="row">
+          <div><div class="label">启用 MQTT</div><div class="hint">自动发现温度、湿度、CO₂、PM、电量、接近与手势</div></div>
+          <label class="switch"><input type="checkbox" id="mqEnable"><span></span></label>
+        </div>
+        <div class="field"><label>Broker 地址</label><input class="inp" id="mqHost" placeholder="192.168.1.10 / homeassistant.local"></div>
+        <div class="field"><label>端口</label><input class="inp" id="mqPort" type="number" placeholder="1883"></div>
+        <div class="field"><label>用户名（可留空）</label><input class="inp" id="mqUser" autocomplete="username"></div>
+        <div class="field"><label>密码（留空表示不修改）</label><input class="inp" id="mqPass" type="password" autocomplete="new-password"></div>
+        <button class="btn primary wide" id="btnMqttSave">保存并重连</button>
+        <p class="fine">topic 前缀为 airnut/&lt;设备ID&gt;/，状态每 5 秒发布一次，接近状态为实时事件。Home Assistant 需要开启 MQTT 集成。</p>
+      </div>
+
+      <div class="card danger-zone">
+        <div class="cardhead"><h3>系统</h3><span class="badge" id="sysBadge">--</span></div>
+        <div class="netinfo">
+          <div class="srow"><span class="k">固件版本</span><span class="v" id="sysFw">--</span></div>
+          <div class="srow"><span class="k">设备型号</span><span class="v" id="sysModel">--</span></div>
+          <div class="srow"><span class="k">运行时间</span><span class="v" id="sysUptime">--</span></div>
+        </div>
+        <div class="sysbtns">
+          <button class="btn wide" id="btnReboot">重启设备</button>
+          <button class="btn danger wide" id="btnFactory">恢复出厂设置</button>
+        </div>
+        <p class="fine">恢复出厂会清空 WiFi、MQTT 配置与全部校准值，并重启为配网热点，操作不可撤销。</p>
+      </div>
+    </div>
+    <p class="footer-note">空气果 ESP32 固件 0.2.0 · AI 生成固件，未经过实机刷写测试<br>硬件参数来自互联网资料与拆机照片，仅供参考</p>
+  </section>
+</div>
+
+<nav class="tabbar hidden" id="tabbar">
+  <button data-view="main" class="on">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M8 4v16"/></svg>
+    状态
+  </button>
+  <button data-view="settings">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+    设置
+  </button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal hidden" id="modal">
+  <div class="mbox">
+    <h4 id="modalTitle">确认</h4>
+    <p id="modalText"></p>
+    <div class="mbtns">
+      <button class="btn ghost" id="modalCancel">取消</button>
+      <button class="btn danger" id="modalOk">确定</button>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+/* ------------------------------------------------------------------ */
+/* tiny helpers                                                        */
+/* ------------------------------------------------------------------ */
+const $  = (s) => document.querySelector(s);
+const $$ = (s) => Array.from(document.querySelectorAll(s));
+const val = (s) => { const e = $(s); return e ? e.value : ""; };
+
+const S = {
+  data: null,
+  view: "setup",
+  prevView: "setup",
+  scan: [],
+  selected: null,
+  proxSens: 1,
+  dirtyUntil: 0,
+  saveTimer: 0,
+  pollTimer: 0,
+  hist: [],
+  lastHist: 0,
+  bootRAF: 0,
+};
+
+const PAGES = [
+  { n: "温度", u: "°C" },
+  { n: "湿度", u: "%RH" },
+  { n: "CO₂", u: "ppm" },
+  { n: "PM2.5", u: "µg/m³" },
+  { n: "电量", u: "%" },
+];
+
+function toast(msg, isErr) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.toggle("err", !!isErr);
+  t.classList.add("show");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+function ask(title, text, btnText) {
+  return new Promise((resolve) => {
+    $("#modalTitle").textContent = title;
+    $("#modalText").textContent = text;
+    $("#modalOk").textContent = btnText || "确定";
+    $("#modal").classList.remove("hidden");
+    const done = (v) => {
+      $("#modal").classList.add("hidden");
+      $("#modalOk").onclick = null;
+      $("#modalCancel").onclick = null;
+      resolve(v);
+    };
+    $("#modalOk").onclick = () => done(true);
+    $("#modalCancel").onclick = () => done(false);
+  });
+}
+
+async function getJson(path) {
+  const r = await fetch(path, { cache: "no-store" });
+  if (!r.ok) throw new Error("http " + r.status);
+  return r.json();
+}
+
+async function post(path, body) {
+  const r = await fetch(path, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body || {}),
+  });
+  let j = {};
+  try { j = await r.json(); } catch (e) { /* ignore */ }
+  return { ok: r.ok && j.ok !== false, j };
+}
+
+/* ------------------------------------------------------------------ */
+/* view switching                                                      */
+/* ------------------------------------------------------------------ */
+function go(view) {
+  if (S.view !== view) S.prevView = S.view;
+  S.view = view;
+  $$(".view").forEach((v) => v.classList.toggle("hidden", v.id !== "view-" + view));
+  const tab = view === "main" || view === "settings";
+  $("#tabbar").classList.toggle("hidden", !tab);
+  $("#btnSettings").classList.toggle("hidden", !tab);
+  $$("#tabbar button").forEach((b) => b.classList.toggle("on", b.dataset.view === view));
+  if (view === "settings") fillSettings();
+  if (view === "wifi") loadScan();
+  if (view === "main") updateMain();
+  if (view === "setup") startBootAnim();
+  else stopBootAnim();
+  window.scrollTo(0, 0);
+}
+
+/* ------------------------------------------------------------------ */
+/* boot animation on the setup hero                                    */
+/* ------------------------------------------------------------------ */
+function paintDots(canvas, fb, brightness) {
+  const b = (brightness === undefined) ? 15 : brightness;
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width, H = canvas.height;
+  const cw = W / 24, ch = H / 16;
+  const r = Math.min(cw, ch) * 0.30;
+  ctx.clearRect(0, 0, W, H);
+  for (let y = 0; y < 16; y++) {
+    for (let x = 0; x < 24; x++) {
+      let lv = fb[y][x];
+      if (b === 0) lv = 0;
+      ctx.beginPath();
+      ctx.arc(cw * (x + 0.5), ch * (y + 0.5), r, 0, Math.PI * 2);
+      if (lv >= 8) {
+        ctx.globalAlpha = 0.35 + 0.65 * b / 15;
+        ctx.fillStyle = "#5ef6b6";
+        ctx.shadowColor = "rgba(94,246,182,.5)";
+        ctx.shadowBlur = 12;
+      } else if (lv > 0) {
+        ctx.globalAlpha = 0.35 + 0.65 * b / 15;
+        ctx.fillStyle = "#2f8f6e";
+        ctx.shadowBlur = 0;
+      } else {
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = "#0e2a22";
+        ctx.shadowBlur = 0;
+      }
+      ctx.fill();
+    }
+  }
+  ctx.shadowBlur = 0;
+  ctx.globalAlpha = 1;
+}
+
+function startBootAnim() {
+  if (S.bootRAF) return;
+  const canvas = $("#bootCanvas");
+  const t0 = performance.now();
+  const tick = () => {
+    const t = (performance.now() - t0) / 1000;
+    const fb = Array.from({ length: 16 }, () => Array(24).fill(0));
+    for (let x = 0; x < 24; x++) {
+      for (let y = 0; y < 16; y++) {
+        const v = Math.sin(x * 0.5 - t * 1.9) + 0.75 * Math.sin(y * 0.65 + t * 1.2) + 0.4 * Math.sin((x + y) * 0.22 - t * 0.8);
+        fb[y][x] = v > 1.45 ? 15 : (v > 0.85 ? 6 : 0);
+      }
+    }
+    paintDots(canvas, fb);
+    if (S.view === "setup") S.bootRAF = requestAnimationFrame(tick);
+    else S.bootRAF = 0;
+  };
+  S.bootRAF = requestAnimationFrame(tick);
+}
+function stopBootAnim() { if (S.bootRAF) { cancelAnimationFrame(S.bootRAF); S.bootRAF = 0; } }
+
+/* ------------------------------------------------------------------ */
+/* matrix mirror of the firmware renderer                              */
+/* ------------------------------------------------------------------ */
+const GLYPH = {
+  "0": [0x3e, 0x51, 0x49, 0x45, 0x3e],
+  "1": [0x00, 0x42, 0x7f, 0x40, 0x00],
+  "2": [0x42, 0x61, 0x51, 0x49, 0x46],
+  "3": [0x21, 0x41, 0x45, 0x4b, 0x31],
+  "4": [0x18, 0x14, 0x12, 0x7f, 0x10],
+  "5": [0x27, 0x45, 0x45, 0x45, 0x39],
+  "6": [0x3c, 0x4a, 0x49, 0x49, 0x30],
+  "7": [0x01, 0x71, 0x09, 0x05, 0x03],
+  "8": [0x36, 0x49, 0x49, 0x49, 0x36],
+  "9": [0x06, 0x49, 0x49, 0x29, 0x1e],
+  ".": [0x00, 0x00, 0x60, 0x60, 0x00],
+  "-": [0x08, 0x08, 0x08, 0x08, 0x08],
+  ":": [0x00, 0x36, 0x36, 0x00, 0x00],
+  " ": [0, 0, 0, 0, 0],
+};
+
+function pageText(page) {
+  const d = S.data ? S.data.sensors : {};
+  switch (page) {
+    case 0: return d.tempOk ? Number(d.temp).toFixed(1) : "--";
+    case 1: return d.humOk ? Number(d.hum).toFixed(1) : "--";
+    case 2: return d.co2Ok ? String(Math.round(d.co2)) : "--";
+    case 3: return d.pmOk ? String(Math.min(999, Math.round(d.pm25))).padStart(3, "0") : "--";
+    default: return d.battOk ? String(Math.round(d.batt)) : "--";
+  }
+}
+
+function buildFb(page) {
+  const fb = Array.from({ length: 16 }, () => Array(24).fill(0));
+  const text = pageText(page);
+  const w = text.length * 6 - 1;
+  let x = Math.floor((24 - w) / 2);
+  if (x < 0) x = 0;
+  for (const ch of text) {
+    const cols = GLYPH[ch] || GLYPH[" "];
+    for (let c = 0; c < 5; c++) {
+      for (let r = 0; r < 7; r++) {
+        if ((cols[c] >> r) & 1) {
+          for (let k = 0; k < 2; k++) {
+            const xx = x + c, yy = 1 + r * 2 + k;
+            if (xx >= 0 && xx < 24 && yy >= 0 && yy < 16) fb[yy][xx] = 15;
+          }
+        }
+      }
+    }
+    x += 6;
+  }
+  for (let i = 0; i < 5; i++) fb[15][4 + i * 4] = i === page ? 15 : 3;
+  return fb;
+}
+
+/* ------------------------------------------------------------------ */
+/* state polling                                                       */
+/* ------------------------------------------------------------------ */
+async function poll() {
+  try {
+    const st = await getJson("/api/state");
+    S.data = st;
+    updateChrome();
+    if (S.view === "main") updateMain();
+    if (S.view === "settings" && Date.now() > S.dirtyUntil) fillSettings();
+  } catch (e) { /* device busy / reconnecting */ }
+}
+
+function startPoll() {
+  if (S.pollTimer) return;
+  poll();
+  S.pollTimer = setInterval(poll, 2000);
+}
+
+function updateChrome() {
+  const st = S.data;
+  if (!st) return;
+  $("#chipModel").textContent = String(st.model || "airnut").toUpperCase();
+  $("#chipChip").textContent = st.chip || "ESP32";
+  const w = st.wifi || {};
+  const m = st.mqtt || {};
+  $("#dotWifi").className = "dot " + (w.connected ? "on" : (w.ap ? "apdot" : ""));
+  $("#dotWifi").title = w.connected ? ("WiFi " + (w.ssid || "")) : (w.ap ? "AP 热点模式" : "WiFi 未连接");
+  $("#dotMqtt").className = "dot " + (m.connected ? "on" : "");
+  $("#dotMqtt").title = m.connected ? "MQTT 已连接" : (m.enabled ? "MQTT 未连接" : "MQTT 未启用");
+  if (w.apSsid) $("#setupApSsid").textContent = w.apSsid;
+  if (w.ap && !w.provisioned) {
+    $("#apInfo").classList.remove("hidden");
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* main screen                                                         */
+/* ------------------------------------------------------------------ */
+function fmtAge(ageMs) {
+  if (ageMs < 0) return "--";
+  const s = Math.floor(ageMs / 1000);
+  if (s < 3) return "刚刚";
+  if (s < 60) return s + " 秒前";
+  const m = Math.floor(s / 60);
+  if (m < 60) return m + " 分钟前";
+  return Math.floor(m / 60) + " 小时前";
+}
+
+function fmtUptime(sec) {
+  sec = Math.max(0, Math.floor(sec || 0));
+  const d = Math.floor(sec / 86400);
+  const h = Math.floor((sec % 86400) / 3600);
+  const m = Math.floor((sec % 3600) / 60);
+  if (d > 0) return d + " 天 " + h + " 小时";
+  if (h > 0) return h + " 小时 " + m + " 分";
+  return m + " 分钟";
+}
+
+function setTile(id, ok, text, subId, subText) {
+  const tv = $("#tv" + id), b = $("#t" + id);
+  if (!tv || !b) return;
+  b.textContent = text;
+  tv.classList.toggle("dim", !ok);
+  if (subId) { const s = $(subId); if (s && subText != null) s.textContent = subText; }
+}
+
+function updateMain() {
+  const st = S.data;
+  if (!st) return;
+  const d = st.sensors || {}, w = st.wifi || {}, m = st.mqtt || {}, rt = st.rt || {};
+
+  const page = Math.max(0, Math.min(4, Number(rt.page) || 0));
+  $("#pageTitle").textContent = PAGES[page].n + " · 第 " + (page + 1) + "/5 页";
+
+  const pill = $("#proxPill");
+  pill.classList.toggle("on", !!rt.proximity);
+  $("#proxLabel").textContent = rt.proximity
+    ? (m.connected ? "检测到接近 · 已上报 HA" : "检测到接近 · 已点亮显示")
+    : "等待接近 · 挥手翻页";
+
+  paintDots($("#matrixCanvas"), buildFb(page), st.settings ? st.settings.brightness : 15);
+
+  setTile("Temp", d.tempOk, d.tempOk ? Number(d.temp).toFixed(1) : "--");
+  setTile("Hum", d.humOk, d.humOk ? Number(d.hum).toFixed(1) : "--");
+  setTile("Co2", d.co2Ok, d.co2Ok ? String(Math.round(d.co2)) : "--");
+  setTile("Pm", d.pmOk, d.pmOk ? String(Math.round(d.pm25)) : "--", "#tsPm",
+    d.pmOk ? ("PM1 " + Math.round(d.pm1) + " · PM10 " + Math.round(d.pm10)) : "Plantower");
+  setTile("Batt", d.battOk, d.battOk ? String(Math.round(d.batt)) : "--", "#tsBatt",
+    d.battOk ? (Number(d.battV).toFixed(2) + " V") : "电池");
+
+  $("#tilePm").classList.toggle("hidden", !st.hasPm);
+  $("#tileBatt").classList.toggle("hidden", st.hasPm);
+
+  $("#sSsid").textContent = w.connected ? (w.ssid || "已连接") : (w.ap ? "AP 直连" : "未连接");
+  $("#sIp").textContent = w.ip || "--";
+  $("#sRssi").textContent = w.connected ? (w.rssi + " dBm") : "--";
+  $("#sMqtt").textContent = m.connected ? "已连接" : (m.enabled ? "未连接" : "未启用");
+  $("#sAge").textContent = d.updatedMs ? fmtAge(d.age) : "--";
+  $("#battBadge").textContent = d.battOk ? ("电池 " + Math.round(d.batt) + "%") : "电池 --";
+
+  renderPageTabs(page);
+
+  if (d.tempOk) pushHistory(Number(d.temp));
+  renderChart();
+}
+
+function renderPageTabs(active) {
+  const el = $("#pageTabs");
+  if (el.childElementCount === 0) {
+    PAGES.forEach((p, i) => {
+      const b = document.createElement("button");
+      b.className = "pbtn";
+      b.textContent = p.n;
+      b.dataset.page = i;
+      b.addEventListener("click", () => setPage(i));
+      el.appendChild(b);
+    });
+  }
+  Array.from(el.children).forEach((b, i) => b.classList.toggle("on", i === active));
+}
+
+async function setPage(page) {
+  const { ok } = await post("/api/page", { page });
+  if (ok && S.data) {
+    S.data.rt.page = page;
+    updateMain();
+    fillPageSeg(page);
+  }
+}
+
+function pushHistory(v) {
+  const now = Date.now();
+  if (S.lastHist && now - S.lastHist < 30000) return;
+  S.lastHist = now;
+  S.hist.push(v);
+  if (S.hist.length > 60) S.hist.shift();
+  renderChart();
+}
+
+function renderChart() {
+  const el = $("#chart");
+  if (!el) return;
+  el.innerHTML = "";
+  const hist = S.hist;
+  if (hist.length < 2) {
+    for (let i = 0; i < 28; i++) {
+      const b = document.createElement("i");
+      b.className = "ph";
+      b.style.height = (4 + (i % 5) * 2) + "%";
+      el.appendChild(b);
+    }
+    $("#chartHint").textContent = "采样中，约每 30 秒记录一次";
+    $("#chartMax").textContent = "--";
+    $("#chartMin").textContent = "--";
+    if (hist.length === 1) $("#chartMax").textContent = hist[0].toFixed(1) + "°";
+    return;
+  }
+  const mn = Math.min.apply(null, hist);
+  const mx = Math.max.apply(null, hist);
+  const lo = mn - 0.4, hi = mx + 0.4;
+  const span = Math.max(0.8, hi - lo);
+  hist.forEach((v) => {
+    const i = document.createElement("i");
+    i.style.height = Math.max(6, ((v - lo) / span) * 100).toFixed(1) + "%";
+    i.title = v.toFixed(1) + " °C";
+    el.appendChild(i);
+  });
+  $("#chartMax").textContent = mx.toFixed(1) + "°";
+  $("#chartMin").textContent = mn.toFixed(1) + "°";
+  $("#chartHint").textContent = "共 " + hist.length + " 个采样点";
+}
+
+/* ------------------------------------------------------------------ */
+/* settings                                                            */
+/* ------------------------------------------------------------------ */
+function fillSettings() {
+  const st = S.data;
+  if (!st) return;
+  const set = st.settings || {};
+  const w = st.wifi || {};
+  const m = st.mqtt || {};
+
+  $("#setBright").value = set.brightness;
+  $("#setBrightVal").textContent = set.brightness;
+  $("#setAuto").checked = !!set.autoCycle;
+  $("#setCycle").value = set.cycleSec;
+  $("#setCycleVal").textContent = set.cycleSec + "s";
+  $("#setProxWake").checked = !!set.proxWake;
+  $("#setHold").value = String(set.proxHoldSec);
+  $("#setGesture").checked = !!set.gestureEnabled;
+  $("#setInvert").checked = !!set.gestureInvert;
+  S.proxSens = Number(set.proxSens) || 0;
+  $$("#proxSensSeg button").forEach((b) => b.classList.toggle("on", Number(b.dataset.sens) === S.proxSens));
+
+  if (document.activeElement !== $("#setTempOff")) $("#setTempOff").value = set.tempOffset.toFixed(1);
+  if (document.activeElement !== $("#setHumOff")) $("#setHumOff").value = set.humOffset.toFixed(1);
+  if (document.activeElement !== $("#setPmOff")) $("#setPmOff").value = set.pmOffset;
+
+  fillPageSeg(Number(st.rt.page) || 0);
+
+  $("#netBadge").textContent = w.connected ? "已连接" : (w.ap ? "AP 模式" : "离线");
+  $("#netSsid").textContent = w.ssid || "--";
+  $("#netIp").textContent = w.ip || "--";
+  $("#netRssi").textContent = w.connected ? (w.rssi + " dBm") : "--";
+  $("#netApSsid").textContent = w.apSsid || "--";
+
+  const apBtn = $("#btnApToggle");
+  if (w.ap) {
+    apBtn.textContent = "关闭配置热点";
+    apBtn.disabled = !w.connected;
+    apBtn.title = w.connected ? "" : "需要先连接路由器才能关闭热点";
+  } else {
+    apBtn.textContent = "打开配置热点";
+    apBtn.disabled = false;
+    apBtn.title = "";
+  }
+  $("#btnReprovision").disabled = false;
+
+  $("#mqEnable").checked = !!m.enabled;
+  $("#mqBadge").textContent = m.connected ? "已连接" : (m.enabled ? "未连接" : "未启用");
+  if (document.activeElement !== $("#mqHost")) $("#mqHost").value = m.host || "";
+  if (document.activeElement !== $("#mqPort")) $("#mqPort").value = m.port || 1883;
+  if (document.activeElement !== $("#mqUser")) $("#mqUser").value = m.user || "";
+
+  $("#sysFw").textContent = st.fw || "--";
+  $("#sysModel").textContent = (st.model || "--") + " · " + (st.chip || "--");
+  $("#sysUptime").textContent = fmtUptime(st.uptime);
+  $("#sysBadge").textContent = "运行中";
+}
+
+function fillPageSeg(page) {
+  const el = $("#setPageSeg");
+  if (!el) return;
+  if (el.childElementCount === 0) {
+    PAGES.forEach((p, i) => {
+      const b = document.createElement("button");
+      b.textContent = p.n;
+      b.dataset.page = i;
+      b.addEventListener("click", () => setPage(i));
+      el.appendChild(b);
+    });
+  }
+  Array.from(el.children).forEach((b, i) => b.classList.toggle("on", i === page));
+}
+
+function collectSettings() {
+  return {
+    brightness: Number(val("#setBright")),
+    autoCycle: $("#setAuto").checked,
+    cycleSec: Number(val("#setCycle")),
+    proxWake: $("#setProxWake").checked,
+    proxSens: S.proxSens,
+    proxHoldSec: Number(val("#setHold")),
+    gestureEnabled: $("#setGesture").checked,
+    gestureInvert: $("#setInvert").checked,
+    tempOffset: parseFloat(val("#setTempOff")) || 0,
+    humOffset: parseFloat(val("#setHumOff")) || 0,
+    pmOffset: parseInt(val("#setPmOff"), 10) || 0,
+  };
+}
+
+function queueSave() {
+  S.dirtyUntil = Date.now() + 2500;
+  clearTimeout(S.saveTimer);
+  S.saveTimer = setTimeout(saveSettings, 450);
+}
+
+async function saveSettings() {
+  const body = collectSettings();
+  const { ok } = await post("/api/settings", body);
+  if (!ok) {
+    toast("设置保存失败", true);
+    return;
+  }
+  if (S.data) S.data.settings = Object.assign({}, S.data.settings, body);
+  S.dirtyUntil = Date.now() + 800;
+}
+
+function bindSettings() {
+  const on = (id, fn) => {
+    const el = $("#" + id);
+    if (!el) return;
+    el.addEventListener("input", () => { if (fn) fn(); queueSave(); });
+    el.addEventListener("change", () => { if (fn) fn(); queueSave(); });
+  };
+  on("setBright", () => { $("#setBrightVal").textContent = val("#setBright"); });
+  on("setAuto");
+  on("setCycle", () => { $("#setCycleVal").textContent = val("#setCycle") + "s"; });
+  on("setProxWake");
+  on("setHold");
+  on("setGesture");
+  on("setInvert");
+  ["setTempOff", "setHumOff", "setPmOff"].forEach((id) => {
+    const el = $("#" + id);
+    el.addEventListener("change", queueSave);
+  });
+
+  $$("#proxSensSeg button").forEach((b) => {
+    b.addEventListener("click", () => {
+      S.proxSens = Number(b.dataset.sens);
+      $$("#proxSensSeg button").forEach((x) => x.classList.toggle("on", x === b));
+      queueSave();
+    });
+  });
+
+  $("#btnCo2Cal").addEventListener("click", async (e) => {
+    const ok = await ask("CO₂ 零点校准", "请确认设备已在室外清新空气（约 400 ppm）中静置 5 分钟以上。校准过程中不要对着传感器呼气。", "开始校准");
+    if (!ok) return;
+    e.target.disabled = true;
+    const r = await post("/api/calib", { type: "co2" });
+    e.target.disabled = false;
+    toast(r.ok ? "CO₂ 零点校准命令已发送" : "S8 未应答，请检查接线或固件版本", !r.ok);
+  });
+
+  $("#btnPmCal").addEventListener("click", async (e) => {
+    const ok = await ask("PM2.5 基线", "将把当前 PM2.5 读数记为零点偏移。请在洁净环境中执行，并确认读数稳定。", "建立基线");
+    if (!ok) return;
+    e.target.disabled = true;
+    const r = await post("/api/calib", { type: "pm" });
+    e.target.disabled = false;
+    if (r.ok) { S.dirtyUntil = 0; poll(); }
+    toast(r.ok ? "已按当前读数建立 PM2.5 基线" : "校准失败", !r.ok);
+  });
+
+  $("#btnClearOff").addEventListener("click", async () => {
+    const ok = await ask("清除偏移", "温度、湿度、PM 偏移将全部回到 0，确定继续？", "清零");
+    if (!ok) return;
+    const r = await post("/api/calib", { type: "offsets" });
+    if (r.ok) { S.dirtyUntil = 0; poll(); toast("偏移已清零"); }
+    else toast("操作失败", true);
+  });
+
+  $("#btnApToggle").addEventListener("click", async () => {
+    const on = !(S.data && S.data.wifi && S.data.wifi.ap);
+    const r = await post("/api/mode", { ap: on });
+    if (r.ok) {
+      toast(on ? "配置热点已开启" : "配置热点已关闭");
+      setTimeout(poll, 600);
+    } else {
+      toast("关闭失败：请先连接路由器", true);
+    }
+  });
+
+  $("#btnRescan").addEventListener("click", () => go("wifi"));
+  $("#btnReprovision").addEventListener("click", async () => {
+    const ok = await ask("重新配网", "将清除已保存的 WiFi，并开启 Airnut-XXXX 配置热点。当前页面可能会断开，请稍后连接热点重新访问 192.168.4.1。", "清除并配网");
+    if (!ok) return;
+    await post("/api/forget", {});
+    toast("WiFi 已清除，请连接设备热点");
+    setTimeout(() => location.reload(), 2500);
+  });
+
+  $("#btnMqttSave").addEventListener("click", async () => {
+    const body = {
+      enable: $("#mqEnable").checked,
+      host: val("#mqHost").trim(),
+      port: Number(val("#mqPort")) || 1883,
+    };
+    if (val("#mqUser").trim()) body.user = val("#mqUser").trim();
+    if (val("#mqPass")) body.pass = val("#mqPass");
+    if (body.enable && !body.host) { toast("请填写 MQTT Broker 地址", true); return; }
+    const r = await post("/api/mqtt", body);
+    if (r.ok) {
+      $("#mqPass").value = "";
+      toast("MQTT 配置已保存，正在重连");
+      setTimeout(poll, 800);
+    } else {
+      toast("保存失败", true);
+    }
+  });
+
+  $("#btnReboot").addEventListener("click", async () => {
+    const ok = await ask("重启设备", "设备将断开连接并在几秒后重新上线，确定重启？", "重启");
+    if (!ok) return;
+    await post("/api/reboot", {});
+    toast("正在重启…");
+    setTimeout(() => location.reload(), 6000);
+  });
+
+  $("#btnFactory").addEventListener("click", async () => {
+    const ok = await ask("恢复出厂设置", "将清空 WiFi、MQTT 配置与全部校准值，设备重启后进入配网热点模式。此操作不可撤销。", "恢复出厂");
+    if (!ok) return;
+    await post("/api/factory", {});
+    toast("已恢复出厂，正在重启…");
+    setTimeout(() => location.reload(), 8000);
+  });
+}
+
+/* ------------------------------------------------------------------ */
+/* wifi scan & connect                                                 */
+/* ------------------------------------------------------------------ */
+function signalBars(rssi) {
+  const n = rssi > -55 ? 4 : rssi > -67 ? 3 : rssi > -78 ? 2 : 1;
+  let s = "";
+  for (let i = 1; i <= 4; i++) s += '<i class="' + (i <= n ? "on" : "") + '" style="height:' + (i * 25) + '%"></i>';
+  return s;
+}
+
+async function loadScan() {
+  const list = $("#scanList");
+  const status = $("#scanStatus");
+  list.innerHTML = '<div class="skel"></div><div class="skel"></div><div class="skel"></div>';
+  status.textContent = "正在扫描附近的 WiFi…";
+  $("#btnScan").disabled = true;
+  try {
+    const j = await getJson("/api/scan");
+    S.scan = (j.aps || []).slice().sort((a, b) => b.rssi - a.rssi);
+    status.textContent = S.scan.length ? ("发现 " + S.scan.length + " 个网络，点击选择") : "没有扫描到网络，请靠近路由器重试";
+    renderScan();
+  } catch (e) {
+    status.textContent = "扫描失败，请稍后重试";
+    list.innerHTML = "";
+  }
+  $("#btnScan").disabled = false;
+}
+
+function renderScan() {
+  const list = $("#scanList");
+  list.innerHTML = "";
+  if (!S.scan.length) {
+    list.innerHTML = '<p class="note">未发现 2.4G 网络。检查路由器是否开启了 2.4G 频段。</p>';
+    return;
+  }
+  S.scan.forEach((ap, i) => {
+    const b = document.createElement("button");
+    b.className = "ap";
+    b.innerHTML =
+      '<span class="bars">' + signalBars(ap.rssi) + "</span>" +
+      '<span class="meta"><span class="ssid"></span>' +
+      '<span class="sub"><span class="lock"></span><span class="rssitxt"></span><span class="tag gray">' + (ap.band || "2.4G") + "</span></span></span>" +
+      '<span class="tag">' + (ap.auth ? "加密" : "开放") + "</span>";
+    b.querySelector(".ssid").textContent = ap.ssid;
+    b.querySelector(".rssitxt").textContent = ap.rssi + " dBm · CH" + ap.ch;
+    if (!ap.auth) b.querySelector(".lock").style.display = "none";
+    b.addEventListener("click", () => selectAp(i));
+    list.appendChild(b);
+  });
+}
+
+function selectAp(i) {
+  const ap = S.scan[i];
+  if (!ap) return;
+  S.selected = ap;
+  $("#pwdCard").classList.remove("hidden");
+  $("#pwdSsid").textContent = ap.ssid;
+  $("#pwdInput").value = "";
+  const secured = !!ap.auth;
+  $("#pwdRow").classList.toggle("hidden", !secured);
+  $("#btnConnect").textContent = "连接";
+  $("#btnConnect").disabled = false;
+  $("#pwdInput").focus();
+  $("#pwdCard").scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+async function doConnect() {
+  const ap = S.selected;
+  if (!ap) return;
+  const pass = $("#pwdInput").value;
+  if (ap.auth && !pass) { toast("请输入 WiFi 密码", true); return; }
+
+  const btn = $("#btnConnect");
+  btn.disabled = true;
+  btn.textContent = "连接中…";
+  toast("正在连接 " + ap.ssid + "，最多需要 20 秒");
+  try {
+    const r = await post("/api/wifi", { ssid: ap.ssid, pass: pass });
+    if (r.ok) {
+      sessionStorage.setItem("airnut.skipSetup", "1");
+      toast("已连接 " + ap.ssid);
+      await poll();
+      go("main");
+    } else {
+      toast("连接失败，请检查密码或信号强度", true);
+      btn.disabled = false;
+      btn.textContent = "重试";
+    }
+  } catch (e) {
+    toast("连接失败：设备无响应", true);
+    btn.disabled = false;
+    btn.textContent = "重试";
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* boot                                                                */
+/* ------------------------------------------------------------------ */
+async function boot() {
+  try {
+    S.data = await getJson("/api/state");
+  } catch (e) {
+    toast("无法连接设备，请确认已连接空气果热点", true);
+  }
+  updateChrome();
+  const w = S.data ? S.data.wifi : null;
+  const skip = sessionStorage.getItem("airnut.skipSetup");
+  if (w && w.provisioned) {
+    go("main");
+  } else if (skip) {
+    go("main");
+  } else {
+    go("setup");
+  }
+  startPoll();
+}
+
+function init() {
+  bindSettings();
+  $("#btnGoWifi").addEventListener("click", () => go("wifi"));
+  $("#btnApDirect").addEventListener("click", async () => {
+    sessionStorage.setItem("airnut.skipSetup", "1");
+    await post("/api/mode", { ap: true });
+    await poll();
+    toast("已进入 AP 直连模式");
+    go("main");
+  });
+  $("#btnWifiBack").addEventListener("click", () => go(S.prevView === "wifi" ? "setup" : S.prevView));
+  $("#btnScan").addEventListener("click", loadScan);
+  $("#btnConnect").addEventListener("click", doConnect);
+  $("#btnCancelPwd").addEventListener("click", () => $("#pwdCard").classList.add("hidden"));
+  $("#pwdInput").addEventListener("keydown", (e) => { if (e.key === "Enter") doConnect(); });
+  $("#btnSettings").addEventListener("click", () => go(S.view === "settings" ? "main" : "settings"));
+  $$("#tabbar button").forEach((b) => b.addEventListener("click", () => go(b.dataset.view)));
+  boot();
+}
+
+document.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>
